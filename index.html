@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Minha Mãe ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#fffafc;
+    color:#444;
+    overflow-x:hidden;
+    font-family:'Poppins', sans-serif;
+}
+
+/* FUNDO */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:0.25;
+}
+
+.c1{
+    width:350px;
+    height:350px;
+    background:#ffc2d1;
+    top:-100px;
+    left:-80px;
+}
+
+.c2{
+    width:400px;
+    height:400px;
+    background:#ffe0e9;
+    bottom:-150px;
+    right:-100px;
+}
+
+.c3{
+    width:250px;
+    height:250px;
+    background:#ffd6e0;
+    top:40%;
+    left:60%;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.hero-box{
+    width:100%;
+    max-width:1250px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.hero-image{
+    position:relative;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:auto;
+    max-width:100%;
+    max-height:720px;
+    object-fit:contain;
+    border-radius:35px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+
+.hero-image::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    border:2px solid #f7b7c8;
+    border-radius:35px;
+    top:18px;
+    left:18px;
+    z-index:-1;
+}
+
+.photo-tag{
+    position:absolute;
+    top:-20px;
+    left:25px;
+    background:white;
+    padding:12px 24px;
+    border-radius:50px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    color:#d14d72;
+    font-weight:500;
+    z-index:2;
+}
+
+/* TEXTO */
+
+.hero-text h1{
+    font-family:'Cormorant Garamond', serif;
+    font-size:6rem;
+    line-height:0.95;
+    color:#d14d72;
+    margin-bottom:25px;
+}
+
+.hero-text p{
+    font-size:1.15rem;
+    line-height:2;
+    color:#555;
+    margin-bottom:35px;
+}
+
+.line{
+    width:120px;
+    height:3px;
+    background:#f2a7bb;
+    margin-bottom:30px;
+}
+
+.hero-detail{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 28px;
+    border-radius:50px;
+    background:rgba(209,77,114,0.08);
+    border:1px solid rgba(209,77,114,0.15);
+    color:#d14d72;
+    font-weight:500;
+}
+
+/* GALERIA */
+
+.section{
+    max-width:1300px;
+    margin:auto;
+    padding:100px 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.title h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:4rem;
+    color:#d14d72;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#666;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.card{
+    overflow:hidden;
+    border-radius:30px;
+    background:white;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:auto;
+    max-height:520px;
+    object-fit:contain;
+    background:white;
+    transition:0.6s;
+    padding:10px;
+}
+
+.card:hover img{
+    transform:scale(1.06);
+}
+
+.card-text{
+    padding:28px;
+}
+
+.card-text h3{
+    color:#d14d72;
+    margin-bottom:10px;
+    font-size:1.4rem;
+}
+
+.card-text p{
+    color:#666;
+    line-height:1.8;
+}
+
+/* QUADRO DECORATIVO */
+
+.special-card{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    min-height:430px;
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,240,245,0.95),
+        rgba(255,255,255,0.95)
+    );
+}
+.special-card{
+    grid-column:1 / -1;
+    min-height:260px;
+}
+
+.special-content{
+    text-align:center;
+    max-width:700px;
+    margin:auto;
+}
+.flower-icon{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.special-content h3{
+    color:#d14d72;
+    font-size:2rem;
+    margin-bottom:15px;
+    font-family:'Cormorant Garamond', serif;
+}
+
+.special-content p{
+    color:#666;
+    line-height:2;
+    font-size:1.05rem;
+}
+
+/* CARTA */
+
+.letter{
+    max-width:1000px;
+    margin:80px auto;
+    background:white;
+    padding:70px;
+    border-radius:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    position:relative;
+}
+
+.letter::before{
+    content:"❤️";
+    position:absolute;
+    top:30px;
+    right:40px;
+    font-size:2rem;
+    opacity:0.15;
+}
+
+.letter h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:4rem;
+    color:#d14d72;
+    margin-bottom:30px;
+}
+
+.letter p{
+    line-height:2.2;
+    font-size:1.1rem;
+    color:#555;
+}
+
+/* ASSINATURA */
+
+.signature{
+    margin-top:50px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:3.4rem;
+    color:#d14d72;
+    text-align:center;
+    animation:heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+
+    0%{
+        transform:scale(1);
+    }
+
+    25%{
+        transform:scale(1.08);
+    }
+
+    40%{
+        transform:scale(1);
+    }
+
+    60%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#777;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:950px){
+
+    .hero{
+        padding:20px 15px 60px;
+    }
+
+    .hero-box{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .hero-image{
+        justify-content:center;
+    }
+
+    .hero-image img{
+        width:100%;
+        max-height:none;
+        border-radius:25px;
+    }
+
+    .hero-image::before{
+        display:none;
+    }
+
+    .photo-tag{
+        top:-15px;
+        left:50%;
+        transform:translateX(-50%);
+        font-size:0.9rem;
+        padding:10px 18px;
+        white-space:nowrap;
+    }
+
+    .hero-text{
+        text-align:center;
+    }
+
+    .line{
+        margin:auto auto 25px;
+        width:80px;
+    }
+
+    .hero-text h1{
+        font-size:3.5rem;
+        line-height:1;
+    }
+
+    .hero-text p{
+        font-size:1rem;
+        line-height:1.9;
+    }
+
+    .hero-detail{
+        margin:auto;
+    }
+
+    .section{
+        padding:70px 15px;
+    }
+
+    .title h2{
+        font-size:2.6rem;
+    }
+
+    .gallery{
+        gap:25px;
+    }
+
+    .card{
+        border-radius:25px;
+    }
+
+    .card img{
+        border-radius:20px;
+    }
+
+    .letter{
+        margin:40px 15px;
+        padding:35px 22px;
+        border-radius:28px;
+    }
+
+    .letter h2{
+        font-size:2.8rem;
+        text-align:center;
+    }
+
+    .letter p{
+        font-size:1rem;
+        line-height:2;
+        text-align:center;
+    }
+
+    .signature{
+        font-size:2.6rem;
+    }
+
+    footer{
+        font-size:0.9rem;
+        padding:25px;
+    }
+.special-card{
+    grid-column:auto;
+    min-height:430px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-box">
+
+        <div class="hero-image">
+
+            <div class="photo-tag">
+                🌸 Meu maior presente
+            </div>
+
+            <img src="foto1.jpg" alt="">
+
+        </div>
+
+        <div class="hero-text">
+
+            <div class="line"></div>
+
+            <h1>Minha<br>Mãe</h1>
+
+            <p>
+                Você é a pessoa mais importante da minha vida.
+                Seu amor me fortalece, seus conselhos me guiam
+                e seu carinho transforma qualquer dia em algo especial.
+                Este site é uma pequena homenagem para mostrar
+                o quanto você significa para mim.
+            </p>
+
+            <div class="hero-detail">
+                Feito com amor ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section class="section">
+
+    <div class="title">
+        <h2>Nossas Memórias</h2>
+        <p>Momentos simples que significam tudo.</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="foto1.jpg" alt="">
+
+            <div class="card-text">
+                <h3>Seu Sorriso</h3>
+
+                <p>
+                    Cada sorriso seu ilumina minha vida
+                    e transforma qualquer momento em felicidade.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="foto2.jpg" alt="">
+
+            <div class="card-text">
+                <h3>Seu Abraço</h3>
+
+                <p>
+                    Seu abraço sempre foi meu lugar favorito
+                    e onde encontro paz em qualquer situação.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="foto3.jpg" alt="">
+
+            <div class="card-text">
+                <h3>Seu Amor</h3>
+
+                <p>
+                    O amor de mãe é o sentimento mais bonito
+                    e mais verdadeiro que existe.
+                </p>
+            </div>
+        </div>
+
+        <div class="card special-card">
+
+            <div class="special-content">
+
+                <div class="flower-icon">🌸</div>
+
+                <h3>Meu Porto Seguro</h3>
+
+                <p>
+                    Em todos os momentos da minha vida,
+                    você foi meu abrigo, minha força
+                    e meu maior apoio.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CARTA -->
+
+<section>
+
+    <div class="letter">
+
+        <h2>Para Você</h2>
+
+        <p>
+            Mãe, obrigado por cada esforço, cada cuidado
+            e cada momento em que você esteve ao meu lado.
+            Você sempre acreditou em mim mesmo nos dias difíceis,
+            e isso nunca será esquecido.
+        </p>
+
+        <br>
+
+        <p>
+            Tudo o que sou hoje carrega um pouco do seu amor,
+            da sua força e da sua dedicação.
+            Você é meu maior exemplo.
+        </p>
+
+        <div class="signature">
+            Eu te amo ❤️
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Feito com carinho para a melhor mãe do mundo.
+</footer>
+
+</body>
+</html>
+
